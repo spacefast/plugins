@@ -1,0 +1,24 @@
+{
+  "id": "spacefast",
+  "name": "Spacefast",
+  "version": "0.10.0",
+  "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in your conversation, or bring something you already made, and publish it with Spacefast.",
+  "categories": [
+    "developer-tools"
+  ],
+  "skills": [
+    "./skills"
+  ],
+  "mcpServers": {
+    "spacefast": {
+      "url": "https://mcp.spacefast.com",
+      "transport": "streamable-http",
+      "auth": "oauth"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

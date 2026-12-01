@@ -1,0 +1,43 @@
+{
+  "name": "spacefast",
+  "version": "0.10.0",
+  "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in your conversation, or bring something you already made, and publish it with Spacefast.",
+  "author": {
+    "name": "Automattic Inc.",
+    "url": "https://spacefast.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "spacefast",
+    "publish-to-spacefast",
+    "artifact-sharing",
+    "publishing"
+  ],
+  "type": "module",
+  "homepage": "https://spacefast.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spacefast/plugins.git",
+    "directory": "openclaw"
+  },
+  "files": [
+    "index.js",
+    "openclaw.plugin.json",
+    "skills/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.13",
+      "minGatewayVersion": "2026.11.13"
+    },
+    "build": {
+      "openclawVersion": "2026.11.13"
+    }
+  }
+}
