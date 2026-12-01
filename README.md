@@ -11,6 +11,20 @@ MCP configuration its client needs.
 
 ## Install
 
+### OpenClaw / ClawHub
+
+Use the native [OpenClaw package](./openclaw/) and
+[`spacefast-clawhub-0.10.0.zip`](./spacefast-clawhub-0.10.0.zip).
+It includes the native manifest, all 13 skills, and the hosted MCP connection
+with OpenClaw-managed OAuth.
+
+```bash
+openclaw plugins install ./spacefast-clawhub-0.10.0.zip
+openclaw plugins enable spacefast
+```
+
+For ClawHub, upload this archive as a **code-plugin**.
+
 ### Claude Code
 
 ```bash
