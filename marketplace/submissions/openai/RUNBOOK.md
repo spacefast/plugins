@@ -13,7 +13,7 @@ Verified: **2026-11-06**
 - Door: https://platform.openai.com/plugins
 - Mechanism: portal
 - Source: https://developers.openai.com/plugins/deploy/submission
-- Source commit: `6e6aaa55e82c26ae5ae77654cb268c4eace06ceb`
+- Source commit: `63e21cc9c8c7ca22b09d6598ab5a3064b0d347ad`
 - Public plugin commit: `{{PLUGINS_SHA}}`
 - Slug: `app-6aa80fbfddb0819188f1304e303c856d` (final; do not rename)
 - Privacy: https://automattic.com/privacy/

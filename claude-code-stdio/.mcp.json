@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "spacefast": {
+      "command": "npx",
+      "args": ["-y", "spacefast@0.11.2", "mcp"]
+    }
+  }
+}

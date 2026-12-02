@@ -9,7 +9,7 @@ Use the connected Spacefast MCP tools. Sign-in is required. If the connection is
 
 If a task requires an existing Space and its identity is unclear, call `choose_space`. Use the selected Space as the target. A selection does not approve publishing or other changes.
 
-Read the MCP calls, approval, and work mode rules in [references.md](references.md) before a management operation.
+Read the MCP calls and approval policy rules in [references.md](references.md) before a management operation.
 
 1. Resolve the team and Space, then identify the exact complete source revision and matching built preview or version. Read Design system and Source edits in references.md.
 2. Read Team Memories and Skills in references.md. Retrieve current standards, applicable memories, enabled team skills, and assets. Identify a stale `design.md` or preview before judging compliance; do not treat a missing standard as a pass.

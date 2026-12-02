@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "spacefast",
-  "description": "Official Spacefast plugin for Claude Code.",
+  "description": "Official Spacefast plugins for Claude and Claude Code.",
   "owner": {
     "name": "Automattic Inc.",
     "url": "https://spacefast.com"
@@ -19,6 +19,19 @@
       "homepage": "https://spacefast.com",
       "keywords": ["spacefast", "publish-to-spacefast", "artifact-sharing", "publishing"],
       "source": "./claude-code"
+    },
+    {
+      "name": "spacefast-code",
+      "displayName": "Spacefast for Claude Code",
+      "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in your conversation, or bring something you already made, and publish it with Spacefast. Runs Spacefast On-Device stdio MCP (npx -y spacefast mcp) for Claude Code.",
+      "author": {
+        "name": "Automattic Inc.",
+        "url": "https://spacefast.com"
+      },
+      "category": "deployment",
+      "homepage": "https://spacefast.com",
+      "keywords": ["spacefast", "publish-to-spacefast", "artifact-sharing", "publishing"],
+      "source": "./claude-code-stdio"
     }
   ]
 }

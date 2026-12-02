@@ -9,7 +9,7 @@ Use the connected Spacefast tools. When working in a checkout, preserve unrelate
 
 If a task requires an existing Space and its identity is unclear, call `choose_space`. Use the selected Space as the target. A selection does not approve publishing or other changes.
 
-Read the MCP calls, approval, and work mode rules in [references.md](references.md) before a management operation.
+Read the MCP calls and approval policy rules in [references.md](references.md) before a management operation.
 
 Inspect the current project before choosing a framework. Reuse its components, assets, and build commands, then run its real build.
 

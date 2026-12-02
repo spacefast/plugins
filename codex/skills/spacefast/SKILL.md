@@ -9,7 +9,7 @@ Use the connected Spacefast MCP tools. Sign-in is required. If the connection is
 
 If a task requires an existing Space and its identity is unclear, call `choose_space`. Use the selected Space as the target. A selection does not approve publishing or other changes.
 
-Read the MCP calls, approval, and work mode rules in [references.md](references.md) before a management operation.
+Read the MCP calls and approval policy rules in [references.md](references.md) before a management operation.
 
 1. For a team Memories or Skills request, resolve the team and optional Space. Read Team Memories and Skills in references.md and perform only the requested context work. Publish only when the user also requests it.
 2. Use the artifact the user wants to publish. Keep its intended destination and access settings.

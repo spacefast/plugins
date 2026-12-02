@@ -9,7 +9,7 @@ Use the connected Spacefast MCP tools. Sign-in is required. If the connection is
 
 If a task requires an existing Space and its identity is unclear, call `choose_space`. Use the selected Space as the target. A selection does not approve publishing or other changes.
 
-Read the MCP calls, approval, and work mode rules in [references.md](references.md) before a management operation.
+Read the MCP calls and approval policy rules in [references.md](references.md) before a management operation.
 
 Create complete inline files for a small site. For a larger app, read the advertised source and build tool schemas before choosing its structure.
 

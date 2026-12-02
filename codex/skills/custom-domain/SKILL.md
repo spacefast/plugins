@@ -9,7 +9,7 @@ Use the connected Spacefast MCP tools. Sign-in is required. If the connection is
 
 If a task requires an existing Space and its identity is unclear, call `choose_space`. Use the selected Space as the target. A selection does not approve publishing or other changes.
 
-Read the MCP calls, approval, and work mode rules in [references.md](references.md) before a management operation.
+Read the MCP calls and approval policy rules in [references.md](references.md) before a management operation.
 
 1. To find, check, or register a domain, or reopen registration status, call `show_domains`.
 2. For domain search or registration, read **Find and register domains** in [references.md](references.md), including the fallback for servers without `show_domains`. A domain belongs to a team; it does not need a Space. Keep owner details in the App or dashboard form.

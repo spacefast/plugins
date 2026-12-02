@@ -4,29 +4,29 @@
 
 Each Spacefast API operation is an MCP tool named by its operation ID, such as `getAccount`. Read its input schema and any advertised output schema, then send its declared JSON input directly; the host may find the tool through its own tool search. Use only tools advertised by this connection. Finish read-only preparation before generating changes. Preserve failed results and continuation instructions, verify each successful write with a read, and use returned images and files directly.
 
-If this Spacefast connection advertises the `search_connector_tools` tool, use it for the user's requested work with services connected in Spacefast, and follow its schema and approval rules. Otherwise, connected services are not available on this connection.
+Connectors are in Public Beta on Go, Pro, and Enterprise plans. If this Spacefast connection advertises the `search_connector_tools` tool, use it for the user's requested work with services connected in Spacefast, and follow its schema and approval rules. On that connection, `createConnection` connects a new service by name or URL; branch on its `status`: `connected`, `authorization_required` (send the user to `authorizeUrl`), or `input_required` (collect `fields`, then call again). Otherwise, connected services are not available on this connection.
 
 ## Continue a paused task
 
 If a call pauses, follow its `resumePrompt` and reuse the exact `executionId`. Do not repeat the original call or start another execution for the same task.
 
-On Cloud MCP, call `resume_execution` with only `executionId`. The first call opens the inline approval card and returns. Do not call it again until the card sends a new user message, then call it once more with the same `executionId`. When the paused result includes `approvalUrl`, ask the user to decide on that page, then call `resume_execution` with only `executionId`; if it returns `user_approval_required` again, the user has not decided yet.
+On Cloud MCP, call `resume_execution` with only `executionId`. When it opens the inline approval card, do not call it again until the card sends a new user message, then call it once more with the same `executionId`. Otherwise give the user the `approvalUrl` and call it right away; do not wait for them to say they decided. It waits for the decision, and `user_approval_required` again means they have not decided yet. A `subscription` in the result names the `approval.resolved` event that says when they decide.
 
 On On-Device MCP, `resume_execution` also takes `action` and `content`. Send `accept` only after the user explicitly approves the shown action, `decline` when they refuse, and `cancel` when they stop the task. Send `content: "{}"` when the paused request has no form fields.
 
-Finish or resume the current execution before starting the next review stage. Do not request concurrent approvals.
+When several independent changes each ask first, make the calls together: the approval card lists every waiting approval, so the user approves them at once. Finish or resume them before starting the next review stage.
 
-## Work mode
+## Approval policy
 
-Before you change an existing Space, read its mode with `getSpaceWorkMode` and its exact `spaceId`. `mode` is `vibe` ("Vibe it") or `code` ("Manage the code"), or null when nothing is saved. Null means vibe mode.
+Source edits, builds, and deployments follow the Space's unified approval policy (`code_and_deploy`). Do not ask the user to pick an editing mode; read `getApprovalPolicy` with `spaceId` if you need to check whether `code_and_deploy` is `allow`, `ask`, or `block`.
 
-Do not ask the user to choose a mode. Change it only when the user asks, for example to review code, diffs, or builds, or to go back to Vibe it. Call `setSpaceWorkMode` with `body: { mode, expectedRevision }`, where `expectedRevision` is the `revision` you read. On `work_mode_changed`, read the mode again.
+Change a Space's approval policy only when the user explicitly asks (for example, to require review before code changes or deployments).
 
-In vibe mode, edits, staging, commits, builds, and promotions run without asking the user. Inspect diffs and build logs yourself, and do not open code, diff, history, or log Apps unless the user asks. When `workspace.autoDeploy` is enabled, the commit deploys live by itself. Otherwise, only when the user asked for a live update, build the commit and promote the ready version with `promoteSpaceVersion` and `body.channel: "live"`.
+When `code_and_deploy` is `allow` (Automatic, the default), edits, staging, commits, builds, and promotions run without asking. Inspect diffs and build logs yourself, and do not open code, diff, history, or log Apps unless the user asks. When `workspace.autoDeploy` is enabled, the commit deploys live by itself. Otherwise, only when the user asked for a live update, build the commit and promote the ready version with `promoteSpaceVersion` and `body.channel: "live"`.
 
-In code mode, each source step, build, and promotion waits for the user's approval. Show the existing file, diff, commit history, and build log Apps at the relevant review steps. The Changes App lets the user stage one file or all changes; read workspace status after those clicks before committing. Use the `source_files` view for workspace contents, `source_changes` for the diff, and `source_history` plus `source_comparison` after a commit. Show `build_logs` once when a build starts. The App streams new lines and the final status by itself, so do not show it again for the same build. Wait for the result with `getBuild`.
+When `code_and_deploy` is `ask` (Ask before changes), each source step, build, and promotion pauses for the user's approval. Show the existing file, diff, commit history, and build log Apps at the relevant review steps. The Changes App lets the user stage one file or all changes; read workspace status after those clicks before committing. Use the `source_files` view for workspace contents, `source_changes` for the diff, and `source_history` plus `source_comparison` after a commit. Show `build_logs` once when a build starts. The App streams new lines and the final status by itself, so do not show it again for the same build. Wait for the result with `getBuild`.
 
-In either mode, keep the workspace's revision guards, scoped edits, and verification. Deleting, archiving a Space, changing domain redirects or webhook destinations, replacing identity or sign-in providers, changing protected or outbound `updateSpace` settings, and changing the work mode always ask the user. In Manage the code, signed push, ephemeral, and import git remotes also ask before granting source writes.
+Under any policy, keep the workspace's revision guards, scoped edits, and verification. Operations that the policy or server marks for approval (such as deletions, revocations, ownership transfers, or locked team rules) pause automatically and return continuation instructions.
 
 ## Errors and private data
 
