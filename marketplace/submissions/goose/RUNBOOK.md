@@ -15,12 +15,12 @@ For a future update, validate the canonical `server.json` and authenticate owner
 - Door: https://registry.modelcontextprotocol.io
 - Mechanism: oidc_publish
 - Source: https://github.com/aaif-goose/goose/discussions/10830
-- Source commit: `63e21cc9c8c7ca22b09d6598ab5a3064b0d347ad`
+- Source commit: `7457356d4dff28029031e8eee38b6346a1920f6c`
 - Public plugin commit: `{{PLUGINS_SHA}}`
 - Slug: `io.github.spacefast/mcp` (final; do not rename)
 - Privacy: https://automattic.com/privacy/
 - Terms: https://automattic.com/tos/
-- Support: https://automattic.com/contact/
+- Support: https://my.spacefast.com/feedback
 - Reviewer account pointer: Not required for the official MCP Registry.
 
 ## Upload or paste

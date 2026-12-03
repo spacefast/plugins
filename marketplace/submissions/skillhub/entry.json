@@ -5,7 +5,7 @@
   "shortDescription": "Build and share your AI work",
   "homepage": "https://spacefast.com",
   "repository": "https://github.com/spacefast/plugins",
-  "sourceSha": "63e21cc9c8c7ca22b09d6598ab5a3064b0d347ad",
+  "sourceSha": "7457356d4dff28029031e8eee38b6346a1920f6c",
   "pluginsSha": "{{PLUGINS_SHA}}",
   "privacyPolicyUrl": "https://automattic.com/privacy/",
   "termsOfServiceUrl": "https://automattic.com/tos/",

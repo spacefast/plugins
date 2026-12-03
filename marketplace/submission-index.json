@@ -12,9 +12,9 @@
   },
   "provenance": {
     "generatedFrom": "spacefast/monorepo",
-    "sourceSha": "63e21cc9c8c7ca22b09d6598ab5a3064b0d347ad",
+    "sourceSha": "7457356d4dff28029031e8eee38b6346a1920f6c",
     "pluginsSha": "{{PLUGINS_SHA}}",
-    "version": "0.11.2"
+    "version": "0.12.0"
   },
   "stores": [
     {

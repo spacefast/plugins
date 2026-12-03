@@ -26,7 +26,7 @@ Connectors are in Public Beta on Go, Pro, and Enterprise plans. If this Spacefas
 
 If a call pauses, follow its `resumePrompt` and reuse the exact `executionId`. Do not repeat the original call or start another execution for the same task.
 
-On Cloud MCP, call `resume_execution` with only `executionId`. When it opens the inline approval card, do not call it again until the card sends a new user message, then call it once more with the same `executionId`. Otherwise give the user the `approvalUrl` and call it right away; do not wait for them to say they decided. It waits for the decision, and `user_approval_required` again means they have not decided yet. A `subscription` in the result names the `approval.resolved` event that says when they decide.
+On Cloud MCP, call `resume_execution` with only `executionId`. When it opens the inline approval card, let the card run the saved action. Continue the paused task when its result appears in context or in chat. If the host delivers context only on the next user turn, the user can send “Continue” to bring the result into the conversation. Follow any instruction to read the receipt with the same `executionId` and avoid repeating the original action. If there is no inline card, give the user the `approvalUrl` and call `resume_execution` right away. It waits for the decision, and `user_approval_required` again means they have not decided yet. A `subscription` in the result names the `approval.resolved` event that says when they decide.
 
 When several independent changes each ask first, make the calls together: the approval card lists every waiting approval, so the user approves them at once. Finish or resume them before starting the next review stage.
 

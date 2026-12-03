@@ -61,7 +61,7 @@ its content remains until Spacefast purges it. CLI install and setup telemetry g
 `https://api.spacefast.com/v1/events` and has the separate retention periods and opt-outs below.
 
 See the [privacy policy](https://automattic.com/privacy/), [terms of service](https://automattic.com/tos/),
-and [support page](https://automattic.com/contact/).
+and [support page](https://my.spacefast.com/feedback).
 
 ## Telemetry
 
