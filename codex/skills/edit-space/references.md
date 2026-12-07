@@ -66,6 +66,16 @@ During an authorized memory save, `team_knowledge_setup_required` can be resolve
 
 On `feature_unavailable`, continue unrelated work. If the user requested a memory, skill, or design-system operation, report that it is unavailable. Do not change feature flags.
 
+## Connectors in a Space
+
+When a Space reads or writes a connected service, declare a role under `connectors` in `spacefast.config.ts` and read `getDocsPage` for `zero-connectors` and `runtimes/spacepress`.
+
+Never hand-write connector types (`sp/connectors.d.ts` or a `Register` declaration) from guessed tool names or arguments. List tools on a connection with `sf connectors connections inspect <connectionId>` and inspect argument schemas with `sf connectors inspect <connector> --tool <tool>`, which prints the full JSON input schema. For typed page calls, `sf client` writes `spacefast.generated.ts` from the Space's live roles.
+
+In a SpacePress mutation, route, hook, job, or cron, destructure `{ connectors }` from the handler's `ctx` (do not `import { connectors } from "spacepress/server"`): `async ({ connectors }, input) => await connectors.call(role, tool, args)` (or `connectors.<role>.<tool>(args)`) returns `{ ok, state, data }`. Check `ok` before reading `data`. For an MCP-backed connector, `data` is the MCP tool-result envelope (`{ content, structuredContent? }`): read `data.structuredContent` when present, otherwise read or parse `data.content`. `connector_tool_not_found` means the tool name is wrong or missing on that account, not that the connector is disconnected.
+
+To connect and bind, run `sf login --access agent` in a terminal and approve connector scopes, then use the CLI (`sf connectors connect`, `sf connectors bind <role> <connectionId> --space <space>`) or On-Device MCP (`sf mcp`). Hosted MCP and the MCP `cli_login` tool grant no connector scopes. For a single-user private Space, declare the role with `as: "personal"`. After binding, run one real read with `sf connectors run --tool <connectionId>/<tool>` as part of verify.
+
 ## Sell products
 
 For a requested selling task, read the getSellSellerStatus schema and call it. Use the owning team and read its readiness. Report an unavailable feature or missing authority without switching teams or changing feature settings. Products are source-managed in the configured sell.products catalog. Keep test and live modes explicit, paid files outside public source, and Stripe credentials private. Use the existing source workflow for product changes; do not silently activate live sales.

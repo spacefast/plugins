@@ -80,6 +80,16 @@ During an authorized memory save, recover `team_knowledge_setup_required` with `
 
 On `team_knowledge_storage_unavailable`, preserve prepared work and ask an owner to repair the existing context storage. Do not replace it or claim that a save succeeded.
 
+## Connectors in a Space
+
+When a Space reads or writes a connected service, declare a role under `connectors` in `spacefast.config.ts` and read `getDocsPage` for `zero-connectors` and `runtimes/spacepress`.
+
+Never hand-write connector types (`sp/connectors.d.ts` or a `Register` declaration) from guessed tool names or arguments. List tools on a connection with `sf connectors connections inspect <connectionId>` and inspect argument schemas with `sf connectors inspect <connector> --tool <tool>`, which prints the full JSON input schema. For typed page calls, `sf client` writes `spacefast.generated.ts` from the Space's live roles.
+
+In a SpacePress mutation, route, hook, job, or cron, destructure `{ connectors }` from the handler's `ctx` (do not `import { connectors } from "spacepress/server"`): `async ({ connectors }, input) => await connectors.call(role, tool, args)` (or `connectors.<role>.<tool>(args)`) returns `{ ok, state, data }`. Check `ok` before reading `data`. For an MCP-backed connector, `data` is the MCP tool-result envelope (`{ content, structuredContent? }`): read `data.structuredContent` when present, otherwise read or parse `data.content`. `connector_tool_not_found` means the tool name is wrong or missing on that account, not that the connector is disconnected.
+
+To connect and bind, run `sf login --access agent` in a terminal and approve connector scopes, then use the CLI (`sf connectors connect`, `sf connectors bind <role> <connectionId> --space <space>`) or On-Device MCP (`sf mcp`). Hosted MCP and the MCP `cli_login` tool grant no connector scopes. For a single-user private Space, declare the role with `as: "personal"`. After binding, run one real read with `sf connectors run --tool <connectionId>/<tool>` as part of verify.
+
 ## Sell products
 
 Spacefast Sell uses the owning team's connected Stripe account. When Sell is unavailable for that team, do not enable the flag or substitute another team's account.
@@ -131,15 +141,6 @@ On `feature_unavailable`, continue unrelated work. If the user requested a memor
 On team_knowledge_setup_required or team_knowledge_storage_unavailable, explain the required team-context setup or repair; preserve the work already prepared. Do not invent a saved design system.
 
 To verify, list the components and pages affected by the task and inspect the built result at representative desktop and mobile sizes. Check tokens, type, spacing, component rules, editorial conventions, and each required asset against the current saved standards and any design.md handoff. When the task includes corrections, fix actionable deviations, run the project's real build again, and repeat affected checks; for review-only work, report findings without editing. Stop when none remain in scope, or identify the exact missing asset, conflicting standard, or user decision that prevents progress. Report verified areas and unresolved deviations; a successful build alone is not design verification. Publishing follows the user's original deployment intent and the Space's current review mode.
-
-## Source contracts
-
-Code-inspected on lightning-week-design-system at ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a; read the current operation contracts before use.
-
-- [Agent-context contract](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-memory.ts) and [assembly](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/team-memory/agent-context.ts)
-- [Design and asset contracts](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-design-system.ts) and [routes](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/team-design-system.ts)
-- [Source workspaces](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/source-workspaces.ts) and [work-mode/source workflow](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/docs/mcp-prose.ts)
-- [Visual review](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/visual-review.ts) and [version promotion](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/versions.ts)
 
 ## Source edits
 

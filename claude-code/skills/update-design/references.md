@@ -96,15 +96,6 @@ On team_knowledge_setup_required or team_knowledge_storage_unavailable, explain 
 
 To verify, list the components and pages affected by the task and inspect the built result at representative desktop and mobile sizes. Check tokens, type, spacing, component rules, editorial conventions, and each required asset against the current saved standards and any design.md handoff. When the task includes corrections, fix actionable deviations, run the project's real build again, and repeat affected checks; for review-only work, report findings without editing. Stop when none remain in scope, or identify the exact missing asset, conflicting standard, or user decision that prevents progress. Report verified areas and unresolved deviations; a successful build alone is not design verification. Publishing follows the user's original deployment intent and the Space's current review mode.
 
-## Source contracts
-
-Code-inspected on lightning-week-design-system at ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a; read the current operation contracts before use.
-
-- [Agent-context contract](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-memory.ts) and [assembly](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/team-memory/agent-context.ts)
-- [Design and asset contracts](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-design-system.ts) and [routes](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/team-design-system.ts)
-- [Source workspaces](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/source-workspaces.ts) and [work-mode/source workflow](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/docs/mcp-prose.ts)
-- [Visual review](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/visual-review.ts) and [version promotion](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/versions.ts)
-
 ## Source edits
 
 Follow the Space's approval policy before an existing Space edit. Use a source workspace when the task has no complete source checkout.

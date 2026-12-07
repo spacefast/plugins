@@ -18,7 +18,7 @@ Verified: **2026-08-27**
 - Door: https://github.com/NousResearch/hermes-agent/compare
 - Mechanism: pull_request
 - Source: https://github.com/NousResearch/hermes-agent
-- Source commit: `7457356d4dff28029031e8eee38b6346a1920f6c`
+- Source commit: `c7082628fafaa00a1cb4c138a4a85263b92463cc`
 - Public plugin commit: `{{PLUGINS_SHA}}`
 - Slug: `spacefast` (final; do not rename)
 - Privacy: https://automattic.com/privacy/
