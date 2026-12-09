@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T01:31:14.000Z",
-  "version": "0.15.1",
+  "generatedAt": "2026-12-09T11:44:14.000Z",
+  "version": "0.16.0",
   "packageManager": "pnpm@11.22.0",
   "publicRepoRoot": ".",
   "marketplaces": {
@@ -43,14 +43,14 @@
   ],
   "checksums": {
     ".cursor-plugin/marketplace.json": "b72b2117031b0bb736ed1bcec9aa7b73a8c5f56162adfd5efbe3cdea51f40efd",
-    "claude-code-stdio.tgz": "c32b10a70d708c1544c0f2692f4310c3a763653f163c1fbd41eabacd4455aadd",
-    "claude-code.tgz": "e87bac77ca01481ced1379c9f7e7f8b0aa9acac7ba27fcc2c5d95c660c5c21a6",
-    "claude-desktop.tgz": "1290e50dcb643501f2cea1d81e75d04477b3d634bfb198323534a2d0237a8b68",
-    "codex.tgz": "d73270b922f502e45c09a4ead30a244de7fb3cf1825ee90b082f8075653ec1a2",
-    "cursor.tgz": "fdc1c30bcc6ab3e32051294d7dd7b2a50a402b40784e0f4d4372bd602810e73e",
-    "spacefast-plugins.tgz": "250f899ea1381bb8fc66e42d07b8b607e1df40dadeba53ffec01d6895179d287",
-    "spacefast-plugins.zip": "ff30f8ede39f6344d7d9b3b950b75d0a984f529358acb457591e5aad70e14ddc",
-    "spacefast.mcpb": "56906e9aec9fb1689afe3ebfb16d5fa80b7cef60eb45558c55eadc545df71edc"
+    "claude-code-stdio.tgz": "285bfeeb6379e64337f04edc3e9d615c671666fb7b4910ba055924ddfe7ca479",
+    "claude-code.tgz": "8540e8721aaf5007015fc138f7943b184c36322e676973ead3f11ea3eb37a559",
+    "claude-desktop.tgz": "16b850840dfa34686ca06e0827cc8aedfd31113a964b9a989d078eb8430ce4d6",
+    "codex.tgz": "06ef6246a7b47c69c8d51b5b3889c5d13412d747906dc0e725ba3044290d144e",
+    "cursor.tgz": "5b2619aaef911d0b7af4d53a4eca88e279bc641dba44b1463335e4d0ff08092e",
+    "spacefast-plugins.tgz": "cb193ab6bb1161f6ea8452bac80891f20556b9ebdfa233e7e063663f0d85617c",
+    "spacefast-plugins.zip": "c22af0db1b4161be520028a753f892bb530b183f140654b69ae8d9beb52df8b7",
+    "spacefast.mcpb": "c29ae3dc1e63a24748ef62de01492cc1ab934bc88ff5a09043897a5a22436eea"
   },
   "releaseCommands": [
     "bun run generate:agent-artifacts",
@@ -58,10 +58,10 @@
   ],
   "mcpb": {
     "path": "spacefast.mcpb",
-    "sha256": "56906e9aec9fb1689afe3ebfb16d5fa80b7cef60eb45558c55eadc545df71edc"
+    "sha256": "c29ae3dc1e63a24748ef62de01492cc1ab934bc88ff5a09043897a5a22436eea"
   },
   "provenance": {
-    "sourceSha": "7c8117e7950da851bfebaf2a0670072bc1cfada5",
+    "sourceSha": "3459f58e99872060c3cf31e1e26bfda742bbf71f",
     "pluginsSha": "{{PLUGINS_SHA}}"
   },
   "marketplace": {

@@ -18,7 +18,7 @@ Verified: **2026-08-27**
 - Door: https://clawhub.ai
 - Mechanism: cli_publish
 - Source: https://docs.openclaw.ai/clawhub/cli
-- Source commit: `7c8117e7950da851bfebaf2a0670072bc1cfada5`
+- Source commit: `3459f58e99872060c3cf31e1e26bfda742bbf71f`
 - Public plugin commit: `{{PLUGINS_SHA}}`
 - Slug: `spacefast` (final; do not rename)
 - Privacy: https://automattic.com/privacy/
