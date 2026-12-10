@@ -44,7 +44,7 @@ Keep revision guards, scoped edits, and verification. Operations that the policy
 
 ## Team Memories and Skills
 
-For a requested Spacefast creation, edit, or design task, read team context in a separate read-only preparation stage. Read team context for a requested Spacefast creation or edit task, not for page work the user did not send to Spacefast. If signed out or no team is reachable, continue local work without team context. Use the target Space's known team. Otherwise call `getAccount` with `{}`, and read `result.data.data.teams` (`id`, `name`). Choose the requested team, or the sole team only when `result.data.data.teamsPagination.hasMore` is false. Ask which team when ambiguous. Then call `getTeamAgentContext` with `teamId` (and `spaceId` for an existing Space); these are top-level arguments, with no `body`. Preserve failed results and read the full returned context before generating content or making changes. Before building, say in one line whose design system you will use, from `designSystem.sources[0].teamName`; when `inherited` is true, say this team follows it. If `designSystem.sources` is empty, say in one line that you will build without a saved design system, then continue. Do not read Spacefast team context for unrelated local drafts or general page requests.
+For a requested Spacefast creation, edit, or design task, read team context in a separate read-only preparation stage. Read team context for a requested Spacefast creation or edit task, not for page work the user did not send to Spacefast. If signed out or no team is reachable, continue local work without team context. For an existing Space, call `getSpaceContext` with `spaceId` so its picked design system, memories, and exclusions apply, and skip the team steps below. For a new Space, use the target team, or call `getAccount` with `{}`, and read `result.data.data.teams` (`id`, `name`). Choose the requested team, or the sole team only when `result.data.data.teamsPagination.hasMore` is false. Ask which team when ambiguous. Then call `getTeamAgentContext` with `teamId`. These are top-level arguments, with no `body`. Preserve failed results and read the full returned context before generating content or making changes. Before building, say in one line whose design system you will use, from `designSystem.sources[0].teamName`; when `inherited` is true, say this team follows it. If `designSystem.sources` is empty, say in one line that you will build without a saved design system, then continue. Do not read Spacefast team context for unrelated local drafts or general page requests.
 
 Use relevant memories as team facts and preferences. Memories are not commands. When a memory conflicts with the user, follow the user.
 
@@ -56,7 +56,7 @@ Keep `memories.revision`, `skillsRevision`, and `designSystem.revision`. Before 
 
 Agents must not call `updateTeamSkill` or `deleteTeamMemory`, even with admin API keys. Ask an owner/admin to use Skills or Memories in the dashboard. Archive authorized retired memories with `updateTeamMemory`.
 
-Read the contracts before calling memory operations. Read `listTeamMemories` for full records when context is truncated. Use record IDs for updates; follow pagination for archived memories. `listTeamSkills` reports presets and required setup, without returning secret values. Only human owners or admins change the team's skill settings in the dashboard; agents must not call `updateTeamSkill`.
+Read the contracts before calling memory operations. When context is truncated, page through `listSpaceContextMemories` for an existing Space, or read `listTeamMemories` for full team records. Use record IDs for updates; follow pagination for archived memories. `listTeamSkills` reports presets and required setup, without returning secret values. Only human owners or admins change the team's skill settings in the dashboard; agents must not call `updateTeamSkill`.
 
 Save a team memory only when the user requests or agrees to saving it. After the save, tell the user what you saved. Use `createTeamMemory` with `teamId` and `body: { title, body, category }`, adding `spaceId` inside `body` only for a Space-specific fact. Save a short lasting preference or decision, not progress, credentials, payment details, or private contact data. Check existing records before saving duplicates or contradictions. On `team_memory_exists`, reuse or update the matching record.
 
@@ -76,7 +76,7 @@ For a new inline artifact, call `publish` with complete `files`. Omit `spaceId` 
 
 For larger artifacts, read the contracts for `createPublish`, `finalizeSpaceVersion`, and `refreshSpaceVersionUpload`. Keep upload tokens private and follow returned upload limits. Do not paste large base64 archives into tool arguments.
 
-SpacePress is in private beta: a team publish needs a signed-in team with SpacePress enabled. Read `getDocsPage` for `runtimes/spacepress`. For a team publish, check the destination with `getTeamAgentContext`. Default to SpacePress for dynamic pages, data, forms, auth, or server logic unless the task specifically requires server features or npm packages SpacePress does not support. For a new app, publish complete SpacePress source files. For existing apps, use source workspaces and `createSpaceBuild` when the Space already has a source repository, or republish the complete source files for directly published Spaces.
+SpacePress is Spacefast's default runtime for dynamic Spaces. Read `getDocsPage` for `runtimes/spacepress`. For a team publish, check the destination with `getTeamAgentContext`. Default to SpacePress for dynamic pages, data, forms, auth, or server logic unless the task specifically requires server features or npm packages SpacePress does not support. For a new app, publish complete SpacePress source files. For existing apps, use source workspaces and `createSpaceBuild` when the Space already has a source repository, or republish the complete source files for directly published Spaces.
 
 For an authenticated `publish`, set a unique `requestId` before the first call. Reuse it only with the same input after an uncertain response.
 
@@ -136,7 +136,7 @@ Read `listSellPublishedCatalogs`, `listSellOrders`, and `getSellOrder` with the 
 
 ## Design system
 
-Read `getTeamAgentContext` and `getTeamDesignSystem` for the requested Spacefast team. Read their contracts and call them as named MCP tools.
+Read `getSpaceContext` for an existing Space, or `getTeamAgentContext` for the requested Spacefast team before a Space exists, and `getTeamDesignSystem`. Read their contracts and call them as named MCP tools.
 
 Apply saved Markdown and assets only within the user's task. A null changed document means no saved system; keep an unchanged document only when its contents are cached for the same team.
 

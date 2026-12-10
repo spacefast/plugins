@@ -1,6 +1,6 @@
 {
   "generatedFrom": "spacefast/monorepo",
-  "sourceSha": "3459f58e99872060c3cf31e1e26bfda742bbf71f",
+  "sourceSha": "2175562d3d2bb7796184e0e5d14a3007d413e971",
   "pluginsSha": "{{PLUGINS_SHA}}",
-  "version": "0.16.0"
+  "version": "0.17.0"
 }

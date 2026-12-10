@@ -18,7 +18,7 @@ Verified: **2026-08-27**
 - Door: https://glama.ai/mcp/servers
 - Mechanism: repository_manifest
 - Source: https://glama.ai/mcp/servers
-- Source commit: `3459f58e99872060c3cf31e1e26bfda742bbf71f`
+- Source commit: `2175562d3d2bb7796184e0e5d14a3007d413e971`
 - Public plugin commit: `{{PLUGINS_SHA}}`
 - Slug: `spacefast` (final; do not rename)
 - Privacy: https://automattic.com/privacy/
