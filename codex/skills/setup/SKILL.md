@@ -6,6 +6,8 @@ description: "Check the Spacefast connection and continue the user's task. Ask o
 # Get started
 
 Check the connection, then continue the user's task.
+If the user asks only to connect, verify the connection with a read and stop. Publishing requires a separate request.
+
 Use the user's request and conversation so far. Continue an established task without asking them to repeat it. When they bring work to Spacefast to publish, start publishing that work.
 
 If the task is unclear, ask one concise question and wait. For a fresh publishing conversation, ask: "What would you like to build or publish?" For another action, ask only for the missing detail. Use their answer to take the next step.

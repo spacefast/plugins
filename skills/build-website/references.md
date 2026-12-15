@@ -4,13 +4,23 @@
 
 Each Spacefast API operation is an MCP tool named by its operation ID, such as `getAccount`. Read its input schema and any advertised output schema, then send its declared JSON input directly; the host may find the tool through its own tool search. Use only tools advertised by this connection. Finish read-only preparation before generating changes. Preserve failed results and continuation instructions, verify each successful write with a read, and use returned images and files directly.
 
-Connectors are in Public Beta on Go, Pro, and Enterprise plans. If this Spacefast connection advertises the `search_connector_tools` tool, use it for the user's requested work with services connected in Spacefast, and follow its schema and approval rules. On that connection, `createConnection` connects a new service by name or URL; branch on its `status`: `connected`, `authorization_required` (send the user to `authorizeUrl`), or `input_required` (collect `fields`, then call again). Otherwise, connected services are not available on this connection.
+Connectors are in Public Beta on Go, Pro, and Enterprise plans. If this Spacefast connection advertises the `search_connector_tools` tool, use it for the user's requested work with services connected in Spacefast, and follow its schema and approval rules. Otherwise, connected services are not available on this connection. On supported connections, `createConnection` connects a new service by name or URL. Check its `status`. For `connected`, continue with the new connection. For `authorization_required`, send the user to `authorizeUrl`. For `input_required`, if any field requires a credential, have the user finish in Connectors on the Spacefast dashboard. If all `fields` are non-secret, collect them and call again.
+
+## Secret variables
+
+For requested or missing secrets, call `show_secrets` with only the target ID and variable names. Never ask for values in chat.
+
+Use exactly one of `spaceId` or `teamId`. Check the saved names, scope and secret flags in the matching variable list.
+
+Open one form per target when the user asks to set or replace secrets, or the requested task needs a missing runtime key. Put one or more variable names in `names`. Keep values out of tool arguments, files, commands, logs and memories, even if pasted in chat. Wait for save confirmation before continuing. Verify only confirmed saves. A saved secret may still need a runtime sync or a new publish.
+
+If the form is unavailable, have the user enter secrets in Variables on the Spacefast dashboard.
 
 ## Continue a paused task
 
 If a call pauses, follow its `resumePrompt` and reuse the exact `executionId`. Do not repeat the original call or start another execution for the same task.
 
-On Cloud MCP, call `resume_execution` with only `executionId`. When it opens the inline approval card, let the card run the saved action. Continue the paused task when its result appears in context or in chat. If the host delivers context only on the next user turn, the user can send “Continue” to bring the result into the conversation. Follow any instruction to read the receipt with the same `executionId` and avoid repeating the original action. If there is no inline card, give the user the `approvalUrl` and call `resume_execution` right away. It waits for the decision, and `user_approval_required` again means they have not decided yet. A `subscription` in the result names the `approval.resolved` event that says when they decide.
+On Cloud MCP, call `resume_execution` with only `executionId`. When it opens the inline approval card, let the card run the saved action. Continue the paused task when its result appears in context or in chat. If the host delivers context only on the next user turn, the user can send “Continue” to bring the result into the conversation. Follow any instruction to read the receipt with the same `executionId` and avoid repeating the original action. Without a card, share the `approvalUrl`. If the host can use the returned `subscription`, resume once on `approval.resolved`. Otherwise call `resume_execution` once to wait. If still pending, stop polling until the user sends “Continue” after deciding. A decision alone does not confirm success. Check the saved result.
 
 On On-Device MCP, `resume_execution` also takes `action` and `content`. Send `accept` only after the user explicitly approves the shown action, `decline` when they refuse, and `cancel` when they stop the task. Send `content: "{}"` when the paused request has no form fields. When the user decides in Spacefast (an `approvalUrl`), send `action: "wait"` or no action: it waits for their decision.
 
@@ -22,7 +32,9 @@ Source edits, builds, and deployments follow the Space's unified approval policy
 
 Change a Space's approval policy only when the user explicitly asks (for example, to require review before code changes or deployments).
 
-When `code_and_deploy` is `allow` (Automatic, the default), edits, staging, commits, builds, and promotions run without asking. Inspect diffs and build logs yourself, and do not open code, diff, history, or log Apps unless the user asks. When `workspace.autoDeploy` is enabled, the commit deploys live by itself. Otherwise, only when the user asked for a live update, build the commit and promote the ready version with `promoteSpaceVersion` and `body.channel: "live"`.
+When `code_and_deploy` is `allow` (Automatic, the default), inspect diffs and build logs yourself. Open code, diff, history, or log Apps only on request. Check the auto-deploy target before committing. Follow any build started by `workspace.autoDeploy`. Otherwise, build for Live only on request and only if there is no reviewed candidate.
+
+To take a reviewed version Live, call `promoteSpaceVersion` with its `spaceId`, ready `versionId` and `body: { channel: "live", refreshRewrites: false }`. Verify the reviewed ID against `getSpace` → `channels.live.versionId` before reporting Live.
 
 When `code_and_deploy` is `ask` (Ask before changes), each source step, build, and promotion pauses for the user's approval. Show the existing file, diff, commit history, and build log Apps at the relevant review steps. The Changes App lets the user stage one file or all changes; read workspace status after those clicks before committing. Use the `source_files` view for workspace contents, `source_changes` for the diff, and `source_history` plus `source_comparison` after a commit. Show `build_logs` once when a build starts. The App streams new lines and the final status by itself, so do not show it again for the same build. Wait for the result with `getBuild`.
 
@@ -94,7 +106,7 @@ Run `sf whoami` before using the CLI. If it reports `auth_required`, explain tha
 After a requested handoff, explain what was authorized, run the returned command, and verify with `sf whoami`. For ordinary interactive sign-in, run `sf login` when requested and show its sign-in link.
 If device login is interrupted, run the same login command again. Keep the same CLI home, API URL, and access profile. The CLI resumes the saved request or prints a new link if it expired. Ask the user to approve the link printed by that run if needed. If the command stops during approval, run it again after approval. A stopped polling process alone does not require a new sign-in method.
 Publish with `sf publish <path> --json`. For a requested destination team, add `--team <teamId>`. CLI and MCP credentials can authorize different teams, even for the same account. Do not assume their team access matches. The CLI reads the files from disk. The MCP publish tool with inline files sends each file through this conversation, so it is slow and has size limits. To update a known Space that the project does not link, add `--space <spaceId>`.
-The CLI detects Claude Code, Cursor, Codex and Gemini CLI, names them in its `X-Spacefast-Client` header, and runs in agent mode: `--json` by default and no prompts. If your harness is not detected, set `SPACEFAST_AGENT` to your agent id (for example `opencode`) before running `sf`.
+The CLI detects Claude Code, Grok Build (formerly Cursor), Codex, and Gemini CLI, names them in its `X-Spacefast-Client` header, and runs in agent mode: `--json` by default and no prompts. If your harness is not detected, set `SPACEFAST_AGENT` to your agent id (for example `opencode`) before running `sf`.
 Use the CLI only to publish files that are already on disk. For all other Spacefast work, use the MCP tools and their approval steps. To edit a Space whose source is not on disk, use the source workspace operations. Do not download Space files to edit and publish them again.
 
 Before publishing a local folder, inspect it for dotenv files and paths matched by `.gitignore`.
@@ -110,7 +122,7 @@ Anonymous publishing creates a private, temporary Space. Its preview URL contain
 The keyless URL grants no access. Claiming assigns ownership and removes the anonymous expiry.
 It does not make the Space public.
 
-Path-based `publish` (a workspace-relative path, or no path for the current workspace) works only on the native Linux `sf` build from the curl installer. `npx` and other operating systems publish new artifacts inline with `files`.
+The native `sf` build on macOS and Linux supports `publish` with a workspace-relative `path` or the current workspace. With `npx` or Windows, send inline `files` or use the CLI.
 
 On-Device MCP can show a workspace file in ChatGPT with `open_local_file`. Cloud MCP has no local file access. `import-claude-design-from-url` and `get-design-import-job-status` are Cloud MCP only. Other tools are shared. `resume_execution` takes different inputs per runtime; see the approval rules.
 
@@ -126,7 +138,9 @@ The hosted `publish` input has no `createNew` field. For existing Space file edi
 
 For large files, call createUpload, appendUploadChunk or importUploadFile, getUpload, completeUpload, and cancelUpload as needed. Sign-in is required; uploads expire after 24 hours. Upload intake allows 64 MiB per file and 256 MiB outstanding per team across all members. Cancel unused uploads to reclaim capacity.
 
-Append utf8/base64 chunks up to 16 KiB decoded per call. Keep upload/file IDs and chunk indices. After uncertainty, retry identical bytes at the same index, then check getUpload. The server computes hashes and sizes.
+For small text use inline publish. If the hosted publish schema includes attachments, send host downloads with a unique requestId in one call. Supply attachmentPaths in file order if names are missing. Older clients can use importUploadFile. Otherwise send complete UTF-8 characters (utf8) or canonical base64 with appendUploadChunk. Use at most 16 KiB decoded per call until all servers accept 64 KiB. Keep the upload and file IDs. Start at index 0 and follow nextChunkIndex.
+
+After a size rejection, call getUpload and send smaller chunks starting at that file's acceptedBytes offset and nextChunkIndex. Use a new idempotency key for changed input. If the outcome is uncertain, check getUpload first. Retry only with identical bytes, index and key.
 
 For a host attachment, pass importUploadFile's top-level file with its host-provided download_url and file_id. Keep that reference private. HTTPS body.url also works. Without file bytes or a downloadable reference, report attachment transfer as unsupported.
 
@@ -134,9 +148,11 @@ After completeUpload, call publish with uploadId and requestId; reuse requestId 
 
 For an authenticated `publish`, set a unique `requestId` before the first call. Reuse it only with the same input after an uncertain response.
 
-If `publish.result.status` is `publishing`, call `operation_status`. Pass `publish.result.job.poll.url` as `url` when present; otherwise pass `publish.result.job.poll.operationId` as `operationId`. Send one polling field.
+If `publish.result.status` is `publishing`, call `operation_status`. Pass `publish.result.job.poll.url` as `url` when present; otherwise pass `publish.result.job.poll.operationId` as `operationId`. Send one polling field. If the tool lists `includeActivation`, set it to true.
 
-Call `operation_status` again only while `operation_status.result.done` is false, waiting `operation_status.result.retryAfter` seconds between calls. Continue only when `operation_status.result.status` is `succeeded`. Report `failed` or `canceled` and stop.
+Call `operation_status` again only while `operation_status.result.done` is false, waiting `operation_status.result.retryAfter` seconds between calls. Report `failed`, `canceled`, or `superseded` and stop.
+
+Report Live only when the current `result.disposition` is `live`. A later `superseded` result overrides an earlier activation. After a resume or replay, check current deployments for the claimed Space before reporting what is Live. For an older receipt, check that the current Live version ID matches this exact version first.
 
 If `publish.result.receipt.claim` is present, the Space is unclaimed and expires unless the user claims it. Send the user `publish.result.shareBlurb` word for word, then stop. Use the completed publish receipt as verification. Do not open a Space App or try to open the private Space until the user claims it.
 
@@ -148,7 +164,7 @@ Relay `referral.message` unchanged when present in a publish receipt; upgrade be
 
 Preserve the editable project source when you publish. Connect the existing source repository or save the original source in Spacefast. If a build produces separate output, keep the source files as well as that output. A repository URL or commit in publish metadata does not save source. Before connecting a repository, read the existing source connection and preserve its settings. Use the existing source tools; connecting a repository does not save uncommitted or unpushed changes. Source sharing and Remix require separate permission.
 
-Report the stable Live URL and the immutable Version URL. For a claimed Space, report the reusable Access URL only when the receipt discloses it, and say that whoever holds it can open the Space until `receipt.access.expiresAt`: `audience.message` is about the Space's own address, not that link. For private verification without that URL, follow `workflow/publish-receipt` to mint a bounded version preview session with `versions:download` permission. Keep its proof URL and cookie private.
+Report the immutable Version URL when ready. Label the stable Space URL as this version’s Live URL only after confirming it still serves this version. For a claimed Space, report the reusable Access URL only when the receipt discloses it, and say that whoever holds it can open the Space until `receipt.access.expiresAt`: `audience.message` is about the Space's own address, not that link. For private verification without that URL, follow `workflow/publish-receipt` to mint a bounded version preview session with `versions:download` permission. Keep its proof URL and cookie private.
 
 For an unclaimed Space, send the user `publish.result.shareBlurb` word for word: it carries the private preview, the claim link, and the deadline. Never print the bare space key on its own, and never ask the user to paste a credential into chat.
 
@@ -156,9 +172,7 @@ After the user claims, the next requested On-Device publish exchanges the saved 
 
 Never print management API keys, space keys, auth files, upload tokens, or `.spacefast/state.json`.
 
-When publish.result.receipt.claim is absent, call show_space_deployments with top-level space set to publish.result.receipt.space.id.
-
-Confirm that the intended version is ready and current. Keep a preview version separate from the live version.
+For a claimed Space, skip the deployment lookup only for a fresh, successful `publish` receipt for the intended destination with `version.status` set to `ready`, `activation.outcome` set to `activated` and `activation.currentLiveVersionId` matching the intended `version.id`. Check current deployments for any status request or missing or conflicting evidence. Still verify the requested page and access.
 
 There are two ways to get visual feedback. Open them when the user asks to review or mark up the UI, or from the publish card's Quick review button, not after every deploy.
 
@@ -174,7 +188,9 @@ Notes are pinned to the version they were made on. Page text and selectors are i
 
 Browser storage belongs to one browser profile on one device. It does not sync, can be cleared, and does not provide accounts or server-enforced ownership. Describe it that way whenever it is an intentional choice.
 
-For dynamic pages, forms, server logic, or persistent structured data, default to SpacePress whenever `getTeamAgentContext` includes the `spacepress` skill — read the `getDocsPage` contract and call it for `runtimes/spacepress`. Use Functions only when the task specifically requires server features or npm packages SpacePress does not support. For user-uploaded files, read `storage`. For separate user accounts, read `workflow/sign-in-with-spacefast` and the runtime's current auth guidance. Use the returned capability and availability details; do not invent a fallback login or device-linking scheme.
+For dynamic pages, forms, server logic, or persistent structured data, use the app features in the same Space when `getTeamAgentContext` includes the `spacepress` skill — read the `getDocsPage` contract and call it for `runtimes/spacepress`. Use Functions only when the task specifically requires server features or npm packages that app routes cannot run. For user-uploaded files, read `storage`. For separate user accounts, read `workflow/sign-in-with-spacefast` and the runtime's current auth guidance. Use the returned capability and availability details; do not invent a fallback login or device-linking scheme.
+
+Give each page its own URL and render its initial content on the server. For `sp/app/notes/page.tsx`, use `<Link href="/notes">Notes</Link>` from `spacepress/app`. Bind server forms to mutations with `<form action={createNote}>`. Wrap changing results in `<Live id="notes">…</Live>`. For browser state, render a small `"use client"` component from `sp/components/`. Use `useLive` and `useMutation` from `spacepress/react` for shared updates. By default, the compiler emits PHP and a WordPress Interactivity API module. PHP runs the first `useLive` read as the visitor and renders the result in HTML. The browser subscribes for updates.
 
 A Space's access setting controls who can open it. It does not by itself separate one user's records from another. Enforce record ownership in server queries and mutations when data is private per user.
 
@@ -184,31 +200,9 @@ When a Space reads or writes a connected service, declare a role under `connecto
 
 Never hand-write connector types (`sp/connectors.d.ts` or a `Register` declaration) from guessed tool names or arguments. List tools on a connection with `sf connectors connections inspect <connectionId>` and inspect argument schemas with `sf connectors inspect <connector> --tool <tool>`, which prints the full JSON input schema. For typed page calls, `sf client` writes `spacefast.generated.ts` from the Space's live roles.
 
-In a SpacePress mutation, route, hook, job, or cron, destructure `{ connectors }` from the handler's `ctx` (do not `import { connectors } from "spacepress/server"`): `async ({ connectors }, input) => await connectors.call(role, tool, args)` (or `connectors.<role>.<tool>(args)`) returns `{ ok, state, data }`. Check `ok` before reading `data`. For an MCP-backed connector, `data` is the MCP tool-result envelope (`{ content, structuredContent? }`): read `data.structuredContent` when present, otherwise read or parse `data.content`. `connector_tool_not_found` means the tool name is wrong or missing on that account, not that the connector is disconnected.
+In a mutation, route, hook, job, or cron, destructure `{ connectors }` from the handler's `ctx` (do not `import { connectors } from "spacepress/server"`): `async ({ connectors }, input) => await connectors.call(role, tool, args)` (or `connectors.<role>.<tool>(args)`) returns `{ ok, state, data }`. Check `ok` before reading `data`. For an MCP-backed connector, `data` is the MCP tool-result envelope (`{ content, structuredContent? }`): read `data.structuredContent` when present, otherwise read or parse `data.content`. `connector_tool_not_found` means the tool name is wrong or missing on that account, not that the connector is disconnected.
 
 To connect and bind, run `sf login --access agent` in a terminal and approve connector scopes, then use the CLI (`sf connectors connect`, `sf connectors bind <role> <connectionId> --space <space>`) or On-Device MCP (`sf mcp`). Hosted MCP and the MCP `cli_login` tool grant no connector scopes. For a single-user private Space, declare the role with `as: "personal"`. After binding, run one real read with `sf connectors run --tool <connectionId>/<tool>` as part of verify.
-
-## Sell products
-
-Spacefast Sell uses the owning team's connected Stripe account. When Sell is unavailable for that team, do not enable the flag or substitute another team's account.
-
-Products are source-managed. Set sell: { mode: 'test', products: 'sell/products.json' } in spacefast.config.ts or sf.jsonc. The catalog is { schemaVersion: 1, products: [...] }; a digital product has key, kind: 'digital', name, price: { amountMinor, currency }, and asset. Set optional coverImage to a public HTTPS image URL to show it on the purchase button and Stripe Checkout. A physical product uses shipping: { included: true, allowedCountries: [uppercase ISO country codes], policy: shipping and return terms } instead of asset. Policy is required and limited to 1200 characters; buyers see it before paying and alongside Stripe shipping address collection. The asset path is relative to the catalog file's directory. Keep the paid file outside public directories and upload it through the Sell-aware publish flow. Never put Stripe IDs, download links, or storage credentials into source. Use the existing source revision workflow for edits; there is no separate editable database catalog.
-
-For a static site, load <script src='/__spacefast/sell/client.js' defer></script> once on each page with payment buttons. A published button selects a stable product key: <sf-payment product='field-guide'>Buy</sf-payment>. The deployment decides test/live mode, seller and active price. For a local paid file, use the CLI publish flow. Cloud MCP has no local filesystem; do not paste paid bytes into chat or commit them to a public repository. An unavailable private asset must stop the build rather than falling back to older bytes.
-
-Seller setup, resend and shipment require the sell:write scope and an owner or admin role in the owning team. Existing grants need approval for this scope; teams:create does not grant Sell management. Call provisionSellDemo to prepare a test seller without live onboarding, then getSellSellerStatus with teamId and mode: 'test'. Payment readiness, payout readiness and live activation are independent. Test mode never falls back to live. Label demo purchases clearly and never physically ship a test order.
-
-For CLI seller onboarding, use sf sell onboard --mode live --country PL (choose the seller’s country), then sf sell refresh --mode live after returning from Stripe. sf sell activate --mode live --yes explicitly enables ready live sales. When the creator chooses live sales, call startSellSellerOnboarding with teamId, mode: 'live', body: { country: uppercase ISO country code }. Open the returned single-use Stripe URL only for the authenticated seller; never commit or redistribute it. After the seller returns, call refreshSellSellerStatus with the same team and mode, then inspect actual requirements. Call enableSellLiveSales only after the creator chooses to accept real payments. It validates native payment readiness again; no redirect or test seller activates live sales, and deployments still need sell.mode: 'live'.
-
-Use sf sell products create --file product.json to add a complete product object to the configured sell.products source catalog; update KEY --file product.json replaces its declaration without renaming the key; archive KEY --yes sets active:false without deleting the file. sf sell products list reads local source. Publish afterward to apply changes. None of these source edits rewrite existing purchases.
-
-Call listSellPublishedCatalogs to inspect products in current published pages, with teamId and explicit mode. Follow nextCursor even on empty pages. This is a read-only source projection: edit products in source and publish to change them. Protected files and Stripe mappings stay private.
-
-Call listSellOrders and getSellOrder with the owning teamId and an explicit mode. Follow nextCursor even when a page has no matching purchases. Order details contain private buyer email and shipping data; show only what the seller needs. Native payment state and fulfillment are separate. These order operations remain available when new sales are disabled.
-
-For digital recovery, call resendSellPurchase. Send sessionId, teamId, mode and body: { attemptKey: UUID }. This rotates the link on that purchase and invalidates its previous link; it sends only to the native purchase email. For a physical shipment, call markSellOrderShipped with body: { status: 'shipped', attemptKey: UUID, tracking: string or null }. Test simulations additionally require acknowledgeTestOrder: true. Keep the same attemptKey and body when retrying the same action. Shipment annotations do not contact a carrier or buy a label.
-
-A resend or shipment result carries `result.data.data.operationId`. Call getOperation with that exact operationId before reporting completion, then read the order. Queued work is not a completed delivery or shipment. Refunds are managed in Stripe Dashboard; a successful full refund revokes digital access or cancels a pending shipment, while a refund after shipment requires seller handling. Never infer payment from editable fulfillment metadata.
 
 ## Design system
 

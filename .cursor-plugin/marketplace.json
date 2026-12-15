@@ -4,7 +4,7 @@
     "name": "Automattic Inc."
   },
   "metadata": {
-    "description": "Official Spacefast plugin for Cursor."
+    "description": "Official Spacefast plugin for Grok Build (formerly Cursor)."
   },
   "plugins": [
     {

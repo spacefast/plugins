@@ -12,9 +12,9 @@
   },
   "provenance": {
     "generatedFrom": "spacefast/monorepo",
-    "sourceSha": "2175562d3d2bb7796184e0e5d14a3007d413e971",
+    "sourceSha": "50e68f125be34b61305a930595b5a6e943d80314",
     "pluginsSha": "{{PLUGINS_SHA}}",
-    "version": "0.17.0"
+    "version": "0.19.0"
   },
   "stores": [
     {
@@ -46,7 +46,7 @@
     },
     {
       "id": "cursor",
-      "name": "Cursor Marketplace",
+      "name": "Grok Build (formerly Cursor) Marketplace",
       "checkedAt": "2026-10-28",
       "availabilityLabel": "Available",
       "registryStatus": "live",
@@ -73,7 +73,7 @@
     },
     {
       "id": "grok",
-      "name": "Grok Build plugin marketplace",
+      "name": "Grok Build CLI plugin marketplace",
       "checkedAt": "2026-08-27",
       "availabilityLabel": "Not listed",
       "registryStatus": "planned",

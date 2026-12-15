@@ -1,6 +1,6 @@
 ---
 name: spacefast
-description: "Publish an existing website, app, report, or other artifact to Spacefast and verify its live link. Also use to read or manage team Memories and inspect team Skills. For changes to an existing Space's content or design, use edit-space."
+description: "Publish an existing app, website, report, or other artifact to Spacefast and verify its live link. Also use to read or manage team Memories and inspect team Skills. For changes to an existing Space's content or design, use edit-space."
 ---
 
 # Publish your work

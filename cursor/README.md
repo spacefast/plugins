@@ -1,6 +1,6 @@
-# Spacefast for Cursor
+# Spacefast for Grok Build (formerly Cursor)
 
-Publish local files and manage Spacefast spaces from Cursor. The plugin adds a project rule plus one
+Publish local files and manage Spacefast spaces from Grok Build. The plugin adds a project rule plus one
 hosted HTTP MCP connection.
 
 ## Install
@@ -9,11 +9,11 @@ hosted HTTP MCP connection.
 npx -y plugins add spacefast/plugins -t cursor -y
 ```
 
-Restart Cursor or run **Developer: Reload Window**.
+Restart Grok Build or run **Developer: Reload Window**.
 
 ## Use
 
-Ask Cursor: **Publish this project with Spacefast.** Cursor loads the rule when a request matches its
+Ask Grok Build: **Publish this project with Spacefast.** Grok Build loads the rule when a request matches its
 description: publish, deploy, host, share, or edit an existing Space.
 
 Anonymous publishes go through the CLI: `sf publish` needs no account and returns a Live URL plus a claim link. The hosted MCP connection needs browser OAuth before any tool runs.
@@ -29,7 +29,7 @@ Anonymous publishes go through the CLI: `sf publish` needs no account and return
 
 ## Publish to your team
 
-Complete the browser OAuth flow when Cursor prompts you.
+Complete the browser OAuth flow when Grok Build prompts you.
 
 ## Telemetry
 
@@ -43,5 +43,5 @@ Raw events are retained for 30 days and aggregate counts for 90 days. See the [p
 ## Guides
 
 - [Spacefast agent guide](https://spacefast.com/docs/agents)
-- [Cursor plugins](https://cursor.com/docs/plugins)
+- [Grok Build editor plugins](https://cursor.com/docs/plugins)
 - [Spacefast CLI reference](https://spacefast.com/docs/cli)

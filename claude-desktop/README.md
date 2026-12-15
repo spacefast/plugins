@@ -15,8 +15,7 @@ Ask Claude: **Publish this with Spacefast.**
 The extension runs the Spacefast On-Device MCP surface. It publishes new artifacts inline, edits Space
 source files without a local checkout, and runs OpenAPI-generated management operations. When signed
 in, it also reaches services your team connected in Spacefast through `search_connector_tools`;
-the hosted plugins do not. Publishing a local folder by path needs the native Linux `sf` build; on
-macOS and Windows, publish inline files or use the CLI.
+the hosted plugins do not. The native `sf` build on macOS and Linux supports `publish` with a workspace-relative `path` or the current workspace. With `npx` or Windows, send inline `files` or use the CLI.
 
 ## Publish to your team
 

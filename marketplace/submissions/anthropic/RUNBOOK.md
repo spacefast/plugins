@@ -18,7 +18,7 @@ Verified: **2026-08-27**
 - Door: https://claude.ai/directory/manage/new/plugin
 - Mechanism: portal
 - Source: https://code.claude.com/docs/en/discover-plugins
-- Source commit: `2175562d3d2bb7796184e0e5d14a3007d413e971`
+- Source commit: `50e68f125be34b61305a930595b5a6e943d80314`
 - Public plugin commit: `{{PLUGINS_SHA}}`
 - Slug: `spacefast` (final; do not rename)
 - Privacy: https://automattic.com/privacy/
@@ -37,7 +37,7 @@ Verified: **2026-08-27**
 
 Use the generated entry's tools, App-only callback names, server instructions, and prompt examples for the hosted Claude declaration. These fields use the Claude client profile. They describe this source version, not the currently deployed endpoint. Re-check the deployed connection before submitting them.
 
-The tools array describes this source version's hosted MCP catalog at the declared endpoint. Each API operation is a named tool with its declared input and output schemas; resume_execution continues a saved call after its approval decision. publish, the Space App launchers, and show_domains open MCP Apps for the publish result, previews, deployments, source files and history, comments, analytics, build logs, databases, and domains. Verify the deployed authenticated catalog before submission; source metadata does not establish directory approval.
+The tools array describes this source version's hosted MCP catalog at the declared endpoint. Each API operation is a named tool with its declared input and output schemas; resume_execution continues a saved call after its approval decision. publish, the Space App launchers, and show_domains open MCP Apps for the publish result, previews, deployments, source files and history, comments, analytics, build logs, databases, and domains. show_secrets opens masked inputs for Space or team secrets. Pass only the destination and variable names. Verify the deployed authenticated catalog before submission; source metadata does not establish directory approval.
 
 Verify the directory's third-party API custody requirements before submission.
 

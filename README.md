@@ -6,7 +6,7 @@ Keep improving it through chat. Change the content or design, share a preview, c
 
 Connect your Spacefast account to publish and manage your team’s Spaces.
 
-Use Spacefast from Claude Code, Codex, Cursor, GitHub Copilot, or Antigravity. Each plugin includes focused skills and the
+Use Spacefast from Claude Code, Codex, Grok Build (formerly Cursor), GitHub Copilot, or Antigravity. Each plugin includes focused skills and the
 MCP configuration its client needs.
 
 ## Install
@@ -30,13 +30,13 @@ codex mcp login spacefast
 
 [Codex setup](./codex/)
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 ```bash
 npx -y plugins add spacefast/plugins -t cursor -y
 ```
 
-[Cursor setup](./cursor/)
+[Grok Build setup](./cursor/)
 
 ### GitHub Copilot CLI
 

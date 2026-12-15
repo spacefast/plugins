@@ -1,4 +1,4 @@
-# Cursor Marketplace submission
+# Grok Build (formerly Cursor) Marketplace submission
 
 Status: **Live**  
 Customer-facing availability: **Available**  
@@ -13,7 +13,7 @@ Verified: **2026-10-28**
 - Door: https://cursor.com/marketplace/publish
 - Mechanism: portal
 - Source: https://cursor.com/docs/reference/plugins
-- Source commit: `2175562d3d2bb7796184e0e5d14a3007d413e971`
+- Source commit: `50e68f125be34b61305a930595b5a6e943d80314`
 - Public plugin commit: `{{PLUGINS_SHA}}`
 - Slug: `spacefast` (final; do not rename)
 - Privacy: https://automattic.com/privacy/

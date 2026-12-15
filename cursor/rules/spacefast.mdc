@@ -6,6 +6,8 @@ alwaysApply: false
 
 # Spacefast
 
+Spacefast gives you and your agent a starting point for full-stack apps and sites. Your agent can use editable starters, skills, libraries, generated types and CLI tools so you have fewer setup choices to make. Keep building in the same Space, with the same address, access rules and version history. Run Next.js or Astro on its own, or add a managed app alongside your existing frontend. Build pages and server actions in your Space. Use Collections for content that editors publish and the Database for app records. Add Sign in with Spacefast for App users. Spacefast also manages Files for uploads and sends transactional email. New Spaces are private unless the team chooses another default.
+
 Spacefast publishes artifacts to new or existing Spaces.
 When publishing through Spacefast and `.spacefast/` links the current project to a Space, update that Space unless the user asks for a new one.
 A requested team is the destination, not a preference. Resolve that team through the publishing connection in read-only preparation before the first create or publish call. Retain its id for every requested Space. Pass that team explicitly on each create or publish call. Never replace it with a credential's default team or a linked project's team.

@@ -16,7 +16,7 @@ Start a new Claude Code session so the plugin loads.
 Ask Claude Code: **Publish this project with Spacefast.** The matching skill handles building,
 publishing, editing, sharing, domains, or deployment recovery.
 
-Runs On-Device MCP locally over stdio so Claude Code uses local CLI sign-in, connected services, and inline publishing through MCP (Claude Code's shell or the native Linux `sf` build handles local directory publishes).
+Runs On-Device MCP locally over stdio so Claude Code uses local CLI sign-in, connected services, and inline publishing through MCP. The native `sf` build on macOS and Linux supports `publish` with a workspace-relative `path` or the current workspace. With `npx` or Windows, send inline `files` or use the CLI.
 
 ## Included
 

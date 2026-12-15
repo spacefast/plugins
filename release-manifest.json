@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T13:14:59.000Z",
-  "version": "0.17.0",
-  "packageManager": "pnpm@11.22.0",
+  "generatedAt": "2026-12-14T18:31:16.000Z",
+  "version": "0.19.0",
+  "packageManager": "pnpm@12.29.0",
   "publicRepoRoot": ".",
   "marketplaces": {
     "claudeCode": ".claude-plugin/marketplace.json",
@@ -42,15 +42,15 @@
     "spacefast-plugins.zip"
   ],
   "checksums": {
-    ".cursor-plugin/marketplace.json": "b72b2117031b0bb736ed1bcec9aa7b73a8c5f56162adfd5efbe3cdea51f40efd",
-    "claude-code-stdio.tgz": "5aff7b0713465b2df47b3282342cdc23e6e83f370c69cc53fb68343285ffcde0",
-    "claude-code.tgz": "6c2a6c4a8e1f05115a73ca76372233d4574d98d2f1a0544239a879cf39c2b2dd",
-    "claude-desktop.tgz": "0d92de28f3d15873fd746f77c2363e206e5233a7a8fcb52bab294cf19f2245fb",
-    "codex.tgz": "4ba00fb3a8f09abe9a92d4cfdd45032cd460c01097f653a2a9313f5d192f8bb2",
-    "cursor.tgz": "8cab8dcf255613532106ce1e63a8f213335f756a4d9e9965b40872d5492c1b5c",
-    "spacefast-plugins.tgz": "5fc0e356ec745ec3c22997e5bc8510686b4bbc42f0024587905cbe8726e16e3c",
-    "spacefast-plugins.zip": "d0743e1645522ea4e84f3170d3881307299cdaac61a4ff0f4a5fd63d17186cfc",
-    "spacefast.mcpb": "d95d0e50c0901a3869acba6c8c0f8c6ea0bea6cba644c903f40ab3b0ae0b60e6"
+    ".cursor-plugin/marketplace.json": "9c69b33cec468e2cb4bf50bf5d269b298348d1beb274c15de8b4ff77f0f2bf14",
+    "claude-code-stdio.tgz": "33d7fdac21ec0995172d856326b565498a3d13581b6a8c21526b21d5762ab9dd",
+    "claude-code.tgz": "00a65483d20d6f4f5b58295f28bd6b9e9e233d7dae7e7700dd563cb8d5795c18",
+    "claude-desktop.tgz": "96f918bf79df4b25117c250009685511dcfbfb8cac416c7134f05494f7c45231",
+    "codex.tgz": "d88bbb939be9db52331510e2ff1e8ed29ce8b0b9cc6d7cea6ce1a5da5c59264e",
+    "cursor.tgz": "07596a2514582473c482acf207456dc67d922d88fe6aa63e2ed744c497bacbe5",
+    "spacefast-plugins.tgz": "c24905ab42cd8f5f3e1dd05cc831b2a232b8a73dccb8a7cf894ddaa7edaae57e",
+    "spacefast-plugins.zip": "423d4dd59f3db5ffe2c0f242b3cc55bef950d6ff888e57a8d7b6f36a4e0cd48d",
+    "spacefast.mcpb": "f3367bdf16affdd212f61971e99b7fb3b7d75effe0da9547a99f1e328d84e8ea"
   },
   "releaseCommands": [
     "bun run generate:agent-artifacts",
@@ -58,10 +58,10 @@
   ],
   "mcpb": {
     "path": "spacefast.mcpb",
-    "sha256": "d95d0e50c0901a3869acba6c8c0f8c6ea0bea6cba644c903f40ab3b0ae0b60e6"
+    "sha256": "f3367bdf16affdd212f61971e99b7fb3b7d75effe0da9547a99f1e328d84e8ea"
   },
   "provenance": {
-    "sourceSha": "2175562d3d2bb7796184e0e5d14a3007d413e971",
+    "sourceSha": "50e68f125be34b61305a930595b5a6e943d80314",
     "pluginsSha": "{{PLUGINS_SHA}}"
   },
   "marketplace": {
